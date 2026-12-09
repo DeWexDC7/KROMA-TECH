@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dewexdc7.github.io/KROMA-TECH/sitemap.xml
