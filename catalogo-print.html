@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Catálogo Kroma Tech — Stock Disponible</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --bg-main: #07090e;
+      --bg-elevated: #0e131f;
+      --bg-card: #131929;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-neon: rgba(0, 229, 255, 0.4);
+      --cyan: #00e5ff;
+      --cyan-dark: #0091ea;
+      --purple: #b388ff;
+      --purple-deep: #7c4dff;
+      --wpp: #25D366;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 10mm 11mm 9mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.13), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(179, 136, 255, 0.12), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(0, 229, 255, 0.08), transparent 40%);
+      position: relative;
+    }
+
+    /* ===== HEADER BANNER ===== */
+    .header-banner {
+      background: linear-gradient(135deg, rgba(19, 25, 41, 0.96), rgba(14, 19, 31, 0.96));
+      border: 1.5px solid var(--border-neon);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 229, 255, 0.14);
+      margin-bottom: 12px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.38);
+    }
+
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: 4px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 55%, var(--purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .contact-box {
+      text-align: right;
+      background: rgba(37, 211, 102, 0.12);
+      border: 1.2px solid rgba(37, 211, 102, 0.55);
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    .contact-box .wpp-label {
+      display: block;
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #86efac;
+      margin-bottom: 2px;
+    }
+
+    .contact-box .wpp-number {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+      display: block;
+      letter-spacing: 0.02em;
+    }
+
+    .contact-box .wpp-sub {
+      display: block;
+      font-size: 8.5px;
+      color: #cbd5e1;
+      margin-top: 1px;
+    }
+
+    /* ===== SECTIONS ===== */
+    .catalog-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+    }
+
+    .cat-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+      padding-bottom: 4px;
+      margin-bottom: 9px;
+    }
+
+    .cat-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .cat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      display: inline-block;
+    }
+
+    .cat-meta {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--purple);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ===== PRODUCT GRID (2 COLUMNS) ===== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      height: 138px;
+      background: #0a0d14;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 22px 6px rgba(10, 13, 20, 0.85);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+
+    .card-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      background: rgba(7, 9, 14, 0.82);
+      border: 1px solid rgba(0, 229, 255, 0.42);
+      color: var(--cyan);
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2.5px 8px;
+      border-radius: 99px;
+    }
+
+    .card-pill-purple {
+      border-color: rgba(179, 136, 255, 0.5);
+      color: var(--purple);
+    }
+
+    .card-body {
+      padding: 9px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-brand {
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--purple);
+      margin-bottom: 2px;
+    }
+
+    .card-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      line-height: 1.38;
+      margin-bottom: 8px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 7px;
+    }
+
+    .price-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-label {
+      font-size: 7.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .card-price {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--cyan);
+      line-height: 1.05;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      background: var(--wpp);
+      color: #041d0d;
+      padding: 5px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-note {
+      margin-top: 11px;
+      padding: 9px 15px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-note strong {
+      color: var(--cyan);
+    }
+
+    .footer-right strong {
+      color: #4ade80;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header class="header-banner">
+      <div class="brand-left">
+        <img class="brand-logo" src="af3bdc1c-c3e8-469c-b8ae-d3e10cf5b790.jpg" alt="Kroma Tech Logo">
+        <div>
+          <span class="brand-eyebrow">⚡ Stock Disponible · Entrega Inmediata</span>
+          <div class="brand-title">KROMA TECH</div>
+          <div class="brand-subtitle">Audio Original, Carga Rápida Apple &amp; Audífonos TWS Versión Global</div>
+        </div>
+      </div>
+      <div class="contact-box">
+        <span class="wpp-label">Pedidos por WhatsApp</span>
+        <a href="https://wa.me/593963689114" class="wpp-number">+593 96 368 9114</a>
+        <span class="wpp-sub">Precios PVP en USD · Ecuador</span>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="catalog-content">
+      <!-- SECTION 1: APPLE -->
+      <section class="cat-section">
+        <div class="cat-header">
+          <h2 class="cat-title"><span class="cat-dot"></span> Apple · Audio y Carga Rápida</h2>
+          <span class="cat-meta">4 Productos Disponibles</span>
+        </div>
+        <div class="grid-2">
+          <!-- 1. EarPods Lightning -->
+          <article class="card">
+            <div class="card-media">
+              <span class="card-pill">Conector Lightning</span>
+              <img src="assets/catalogo-disponible/apple-earpods-lightning.jpg" alt="Audífonos Apple EarPods Lightning">
+            </div>
+            <div class="card-body">
+              <div class="card-brand">Apple · Audio</div>
+              <h3 class="card-name">Audífonos Apple EarPods Lightning</h3>
+              <p class="card-desc">Diseño acústico ergonómico con conector Lightning, graves definidos, micrófono integrado y control remoto en el cable para llamadas y música.</p>
+              <div class="card-footer">
+                <div class="price-wrap">
+                  <span class="price-label">PVP USD</span>
+                  <span class="card-price">$49.99</span>
+                </div>
+                <a class="card-cta" href="https://wa.me/593963689114?text=Hola%20Kroma%20Tech%2C%20me%20interesan%20los%20Aud%C3%ADfonos%20Apple%20EarPods%20Lightning%20(%2449.99)">Pedir por WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. EarPods USB-C -->
+          <article class="card">
+            <div class="card-media">
+              <span class="card-pill">Conector Tipo-C</span>
+              <img src="assets/catalogo-disponible/apple-earpods-usbc.jpg" alt="Audífonos Apple EarPods Tipo-C">
+            </div>
+            <div class="card-body">
+              <div class="card-brand">Apple · Audio</div>
+              <h3 class="card-name">Audífonos Apple EarPods Tipo-C</h3>
+              <p class="card-desc">Auriculares con conector USB-C para iPhone 15/16, iPad y Mac. Audio nítido sin latencia, micrófono integrado y control de volumen y llamadas.</p>
+              <div class="card-footer">
+                <div class="price-wrap">
+                  <span class="price-label">PVP USD</span>
+                  <span class="card-price">$49.99</span>
+                </div>
+                <a class="card-cta" href="https://wa.me/593963689114?text=Hola%20Kroma%20Tech%2C%20me%20interesan%20los%20Aud%C3%ADfonos%20Apple%20EarPods%20Tipo-C%20(%2449.99)">Pedir por WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Cargador Apple 40W a 60W dinámicos -->
+          <article class="card">
+            <div class="card-media">
+              <span class="card-pill">40W · Dinámico 60W Máx.</span>
+              <img src="assets/catalogo-disponible/apple-cargador-40w-60w.jpg" alt="Cargador Apple 40W a carga dinámica 60W máximos">
+            </div>
+            <div class="card-body">
+              <div class="card-brand">Apple · Carga Rápida</div>
+              <h3 class="card-name">Cargador Apple 40W (Carga Dinámica 60W Máx.)</h3>
+              <p class="card-desc">Adaptador de corriente USB-C de 40W con carga dinámica hasta 60W máximos. Diseñado para iPhone 16 Pro en adelante con máxima eficiencia.</p>
+              <div class="card-footer">
+                <div class="price-wrap">
+                  <span class="price-label">PVP USD</span>
+                  <span class="card-price">$65.00</span>
+                </div>
+                <a class="card-cta" href="https://wa.me/593963689114?text=Hola%20Kroma%20Tech%2C%20me%20interesa%20el%20Cargador%20Apple%2040W%20a%2060W%20(%2465.00)">Pedir por WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Cable Apple 60W 1m -->
+          <article class="card">
+            <div class="card-media">
+              <span class="card-pill">60W · 1 Metro · Trenzado</span>
+              <img src="assets/catalogo-disponible/apple-cable-60w-1m.jpg" alt="Cable Apple 60W de 1 m Tipo-C a Tipo-C">
+            </div>
+            <div class="card-body">
+              <div class="card-brand">Apple · Accesorios</div>
+              <h3 class="card-name">Cable Apple 60W de 1 m Tipo-C a Tipo-C</h3>
+              <p class="card-desc">Cable trenzado de alta durabilidad de 1 metro con conectores USB-C en ambos extremos. Soporta carga rápida de hasta 60W y transferencia de datos.</p>
+              <div class="card-footer">
+                <div class="price-wrap">
+                  <span class="price-label">PVP USD</span>
+                  <span class="card-price">$36.00</span>
+                </div>
+                <a class="card-cta" href="https://wa.me/593963689114?text=Hola%20Kroma%20Tech%2C%20me%20interesa%20el%20Cable%20Apple%2060W%20de%201m%20(%2436.00)">Pedir por WhatsApp</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 2: JBL & XIAOMI -->
+      <section class="cat-section">
+        <div class="cat-header">
+          <h2 class="cat-title"><span class="cat-dot"></span> JBL &amp; Xiaomi · Audífonos Inalámbricos TWS</h2>
+          <span class="cat-meta">Versión Global · 2 Productos</span>
+        </div>
+        <div class="grid-2">
+          <!-- 5. JBL Wave Beam 2 Blancos -->
+          <article class="card">
+            <div class="card-media">
+              <span class="card-pill card-pill-purple">Versión Global · Blancos</span>
+              <img src="assets/catalogo-disponible/jbl-wave-beam-2-white.jpg" alt="Audífonos JBL Wave Beam 2 Blancos">
+            </div>
+            <div class="card-body">
+              <div class="card-brand">JBL · True Wireless</div>
+              <h3 class="card-name">Audífonos JBL Wave Beam 2 (Blancos)</h3>
+              <p class="card-desc">Versión Global en color blanco. Sonido JBL Pure Bass, cancelación activa de ruido con Smart Ambient, resistencia al agua y polvo y gran autonomía.</p>
+              <div class="card-footer">
+                <div class="price-wrap">
+                  <span class="price-label">PVP USD</span>
+                  <span class="card-price">$95.00</span>
+                </div>
+                <a class="card-cta" href="https://wa.me/593963689114?text=Hola%20Kroma%20Tech%2C%20me%20interesan%20los%20JBL%20Wave%20Beam%202%20Blancos%20(%2495.00)">Pedir por WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Redmi Buds 8 Lite -->
+          <article class="card">
+            <div class="card-media">
+              <span class="card-pill card-pill-purple">Versión Global</span>
+              <img src="assets/catalogo-disponible/redmi-buds-8-lite.jpg" alt="Audífonos Redmi Buds 8 Lite">
+            </div>
+            <div class="card-body">
+              <div class="card-brand">Xiaomi Redmi · True Wireless</div>
+              <h3 class="card-name">Audífonos Redmi Buds 8 Lite</h3>
+              <p class="card-desc">Versión Global. Auriculares Bluetooth ligeros y cómodos con sonido balanceado, conectividad estable y estuche de carga compacto para todo el día.</p>
+              <div class="card-footer">
+                <div class="price-wrap">
+                  <span class="price-label">PVP USD</span>
+                  <span class="card-price">$48.00</span>
+                </div>
+                <a class="card-cta" href="https://wa.me/593963689114?text=Hola%20Kroma%20Tech%2C%20me%20interesan%20los%20Redmi%20Buds%208%20Lite%20(%2448.00)">Pedir por WhatsApp</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-note">
+      <span><strong>KROMA TECH</strong> — Precios oficiales de venta al público (PVP en USD).</span>
+      <span class="footer-right">Haz clic en cualquier botón o escribe al <strong>+593 96 368 9114</strong></span>
+    </footer>
+  </div>
+</body>
+</html>

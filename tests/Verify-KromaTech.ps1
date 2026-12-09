@@ -1,0 +1,90 @@
+param([string]$Section = "Data")
+$ErrorActionPreference = "Stop"
+$root = Split-Path -Parent $PSScriptRoot
+
+if ($Section -eq "Data" -or $Section -eq "All") {
+    $dataFile = Join-Path $root "data\products.js"
+    if (-not (Test-Path $dataFile)) { throw "Missing data/products.js" }
+    $content = Get-Content $dataFile -Raw -Encoding UTF8
+    if ($content -notmatch "593963689114") { throw "Missing WhatsApp number 593963689114" }
+
+    $expected = @(
+        @{ id="apple-earpods-lightning"; price="49.99"; cents=4999 },
+        @{ id="apple-earpods-usbc"; price="49.99"; cents=4999 },
+        @{ id="apple-cargador-40w-60w"; price="65.00"; cents=6500 },
+        @{ id="apple-cable-60w-1m"; price="36.00"; cents=3600 },
+        @{ id="jbl-wave-beam-2-white"; price="95.00"; cents=9500 },
+        @{ id="redmi-buds-8-lite"; price="48.00"; cents=4800 }
+    )
+    foreach ($item in $expected) {
+        if ($content -notmatch [regex]::Escape($item.id)) { throw "Missing product ID: $($item.id)" }
+        if ($content -notmatch [regex]::Escape("`$$($item.price)")) { throw "Missing formatted price `$$($item.price) for $($item.id)" }
+        if ($content -notmatch "priceCents:\s*$($item.cents)") { throw "Missing priceCents $($item.cents) for $($item.id)" }
+    }
+    Write-Host "PASS: Data & Pricing verified (6 products)" -ForegroundColor Green
+}
+
+if ($Section -eq "Images" -or $Section -eq "All") {
+    $ids = @(
+        "apple-earpods-lightning",
+        "apple-earpods-usbc",
+        "apple-cargador-40w-60w",
+        "apple-cable-60w-1m",
+        "jbl-wave-beam-2-white",
+        "redmi-buds-8-lite"
+    )
+    foreach ($id in $ids) {
+        $imgPath = Join-Path $root "assets\catalogo-disponible\$id.jpg"
+        if (-not (Test-Path $imgPath)) { throw "Missing product image: $imgPath" }
+        if ((Get-Item $imgPath).Length -lt 1024) { throw "Image file too small: $imgPath" }
+    }
+    Write-Host "PASS: All 6 product images verified" -ForegroundColor Green
+}
+
+if ($Section -eq "Logic" -or $Section -eq "All") {
+    $appFile = Join-Path $root "js\app.js"
+    if (-not (Test-Path $appFile)) { throw "Missing js/app.js" }
+    $js = Get-Content $appFile -Raw -Encoding UTF8
+
+    foreach ($fn in @("normalizeText","formatUsdFromCents","filterProducts","loadCart","saveCart","updateCartItem","calculateCartSummary","buildSingleProductWhatsAppUrl","buildCartWhatsAppUrl")) {
+        if ($js -notmatch "function\s+$fn") { throw "Missing function $fn in js/app.js" }
+    }
+    if ($js -notmatch "normalize\(['""]NFD['""]\)") { throw "Missing NFD diacritic normalization in search" }
+    if ($js -notmatch "try\s*\{[\s\S]*?localStorage") { throw "localStorage access must be wrapped in try/catch for file:// safety" }
+    if ($js -notmatch "encodeURIComponent") { throw "WhatsApp text must use encodeURIComponent" }
+    if ($js -notmatch "priceCents") { throw "Cart total must compute using integer priceCents" }
+    Write-Host "PASS: Order builder & catalog logic verified" -ForegroundColor Green
+}
+
+if ($Section -eq "Markup" -or $Section -eq "All") {
+    $htmlFile = Join-Path $root "index.html"
+    $cssFile = Join-Path $root "styles.css"
+    if (-not (Test-Path $htmlFile)) { throw "Missing index.html" }
+    if (-not (Test-Path $cssFile)) { throw "Missing styles.css" }
+
+    $html = Get-Content $htmlFile -Raw -Encoding UTF8
+    $css = Get-Content $cssFile -Raw -Encoding UTF8
+
+    if ($html -notmatch "af3bdc1c-c3e8-469c-b8ae-d3e10cf5b790\.jpg") { throw "Logo not linked in index.html" }
+    if ($html -notmatch "WhatsApp%20Video%202026-11-08%20at%2012\.16\.11%20PM\.mp4") { throw "Hero video not linked with URL-encoded spaces" }
+    if ($html -notmatch "WhatsApp%20Video%202026-11-08%20at%2012\.16\.11%20PM%20\(1\)\.mp4") { throw "Second video not linked in index.html" }
+    if ($html -notmatch "Catalogo-KromaTech\.pdf") { throw "Downloadable PDF catalog link missing in index.html" }
+    if ($html -notmatch "593963689114") { throw "WhatsApp number missing in index.html" }
+
+    foreach ($forbidden in @("143430cf-8b57","434e9fe4-3206","55b87324-0f7e","9dd2e760-bed2")) {
+        if ($html -match $forbidden) { throw "Forbidden reference screenshot $forbidden found in index.html" }
+    }
+    if ($css -notmatch "@media\s+print") { throw "Missing @media print rules in styles.css" }
+    Write-Host "PASS: HTML & CSS verified" -ForegroundColor Green
+}
+
+if ($Section -eq "Pdf" -or $Section -eq "All") {
+    $pdfFile = Join-Path $root "Catalogo-KromaTech.pdf"
+    if (-not (Test-Path $pdfFile)) { throw "Missing Catalogo-KromaTech.pdf" }
+    $item = Get-Item $pdfFile
+    if ($item.Length -lt 10240) { throw "Catalogo-KromaTech.pdf is unexpectedly small ($($item.Length) bytes)" }
+    $bytes = [System.IO.File]::ReadAllBytes($pdfFile)
+    $header = [System.Text.Encoding]::ASCII.GetString($bytes, 0, 4)
+    if ($header -ne "%PDF") { throw "Invalid PDF header: $header" }
+    Write-Host "PASS: Catalogo-KromaTech.pdf verified ($($item.Length) bytes)" -ForegroundColor Green
+}

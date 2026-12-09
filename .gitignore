@@ -1,0 +1,14 @@
+# Herramientas internas / borradores
+.superpowers/
+docs/superpowers/
+
+# Imágenes de referencia y catálogo antiguo sin uso en la web
+143430cf-8b57-43f3-b0d3-bce1de4a0d42.jpg
+434e9fe4-3206-40fd-9658-abd971b5a30a.jpg
+55b87324-0f7e-4a0d-82b7-6cc1bc408470.jpg
+9dd2e760-bed2-48ab-b9b8-59032a8e40da.jpg
+assets/products/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
