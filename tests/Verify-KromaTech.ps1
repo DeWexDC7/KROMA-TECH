@@ -105,12 +105,35 @@ if ($Section -eq "Markup" -or $Section -eq "All") {
 }
 
 if ($Section -eq "Pdf" -or $Section -eq "All") {
+    $printHtmlPath = Join-Path $root "catalogo-print.html"
+    $dispHtmlPath = Join-Path $root "catalogo-disponible.html"
+    if (-not (Test-Path $printHtmlPath)) { throw "Missing catalogo-print.html" }
+    if (-not (Test-Path $dispHtmlPath)) { throw "Missing catalogo-disponible.html" }
+    $printHtml = Get-Content $printHtmlPath -Raw -Encoding UTF8
+    $dispHtml = Get-Content $dispHtmlPath -Raw -Encoding UTF8
+    if ($printHtml -ne $dispHtml) { throw "catalogo-print.html and catalogo-disponible.html are out of sync" }
+    if ($printHtml -notmatch "593991893166") { throw "Missing 593991893166 in catalogo-print.html" }
+    if ($printHtml -match "593963689114|96 368 9114") { throw "Old WhatsApp number still present in catalogo-print.html" }
+    $pdfOrigBadges = ([regex]::Matches($printHtml, "✓\s*100%\s*Original")).Count
+    if ($pdfOrigBadges -lt 6) { throw "Expected 6 '✓ 100% Original' badges in catalogo-print.html, found $pdfOrigBadges" }
+    $pdfOrigDescs = ([regex]::Matches($printHtml, '<p class="card-desc">[^<]*100%\s+original', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)).Count
+    if ($pdfOrigDescs -lt 6) { throw "Expected all 6 PDF product descriptions to detail '100% original', found $pdfOrigDescs" }
+    $pdfShipping = ([regex]::Matches($printHtml, 'class="card-shipping">\+\s*envío')).Count
+    if ($pdfShipping -lt 6) { throw "Expected 6 '+ envío' price tags in catalogo-print.html, found $pdfShipping" }
+    if ($printHtml -notmatch "Se aplican restricciones\.") { throw "Missing 'Se aplican restricciones.' in catalogo-print.html" }
+
     $pdfFile = Join-Path $root "Catalogo-KromaTech.pdf"
+    $dispPdf = Join-Path $root "Catalogo-KromaTech-Disponible.pdf"
     if (-not (Test-Path $pdfFile)) { throw "Missing Catalogo-KromaTech.pdf" }
+    if (-not (Test-Path $dispPdf)) { throw "Missing Catalogo-KromaTech-Disponible.pdf" }
+    if ((Get-FileHash $pdfFile).Hash -ne (Get-FileHash $dispPdf).Hash) { throw "Catalogo-KromaTech.pdf and Catalogo-KromaTech-Disponible.pdf differ" }
     $item = Get-Item $pdfFile
     if ($item.Length -lt 10240) { throw "Catalogo-KromaTech.pdf is unexpectedly small ($($item.Length) bytes)" }
     $bytes = [System.IO.File]::ReadAllBytes($pdfFile)
     $header = [System.Text.Encoding]::ASCII.GetString($bytes, 0, 4)
     if ($header -ne "%PDF") { throw "Invalid PDF header: $header" }
-    Write-Host "PASS: Catalogo-KromaTech.pdf verified ($($item.Length) bytes)" -ForegroundColor Green
+    $pdfText = [System.Text.Encoding]::GetEncoding("ISO-8859-1").GetString($bytes)
+    $pageCount = ([regex]::Matches($pdfText, "/Type\s*/Page\b")).Count
+    if ($pageCount -ne 1) { throw "Expected Catalogo-KromaTech.pdf to have exactly 1 A4 page, detected $pageCount pages" }
+    Write-Host "PASS: Catalogo-KromaTech.pdf verified ($($item.Length) bytes, $pageCount page)" -ForegroundColor Green
 }
