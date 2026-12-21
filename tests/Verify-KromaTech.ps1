@@ -77,10 +77,28 @@ if ($Section -eq "Markup" -or $Section -eq "All") {
     if ($html -notmatch "WhatsApp%20Video%202026-11-08%20at%2012\.16\.11%20PM\.mp4") { throw "Hero video not linked with URL-encoded spaces" }
     if ($html -notmatch "WhatsApp%20Video%202026-11-08%20at%2012\.16\.11%20PM%20\(1\)\.mp4") { throw "Second video not linked in index.html" }
     if ($html -notmatch "Catalogo-KromaTech\.pdf") { throw "Downloadable PDF catalog link missing in index.html" }
-    if ($html -notmatch "593963689114") { throw "WhatsApp number missing in index.html" }
+    if ($html -notmatch "593991893166") { throw "New WhatsApp number 593991893166 missing in index.html" }
+    if ($html -match "593963689114|96 368 9114") { throw "Old WhatsApp number still present in index.html" }
+    $btnMatches = [regex]::Matches($html, '<(a|button)\b[^>]*class="[^"]*\b(btn|floating-wpp-btn)\b[^"]*"[^>]*>([\s\S]*?)</\1>')
+    foreach ($m in $btnMatches) {
+        if ($m.Groups[3].Value -match "0991893166|99\s*189\s*3166|593991893166") {
+            throw "Phone number must not be visible inside web button: $($m.Groups[3].Value.Trim())"
+        }
+    }
+    $restrCount = ([regex]::Matches($html, "Se aplican restricciones\.")).Count
+    if ($restrCount -lt 3) { throw "Expected 'Se aplican restricciones.' in at least 3 web locations (catalog, cart, footer), found $restrCount" }
+    if ($html -notmatch "\+\s*envío") { throw "Missing '+ envío' text in index.html" }
+    $ldOrig = ([regex]::Matches($html, '"description"\s*:\s*"[^"]*100%\s+original[^"]*"', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)).Count
+    if ($ldOrig -lt 6) { throw "Expected all 6 JSON-LD Product descriptions to mention '100% original', found $ldOrig" }
+    foreach ($asset in @("styles\.css\?v=3", "data/products\.js\?v=3", "js/app\.js\?v=3")) {
+        if ($html -notmatch $asset) { throw "Missing cache-busted ?v=3 reference for $asset" }
+    }
 
     foreach ($forbidden in @("143430cf-8b57","434e9fe4-3206","55b87324-0f7e","9dd2e760-bed2")) {
         if ($html -match $forbidden) { throw "Forbidden reference screenshot $forbidden found in index.html" }
+    }
+    foreach ($cls in @("\.product-category-row", "\.original-tag", "\.price-shipping", "\.restrictions-note")) {
+        if ($css -notmatch $cls) { throw "Missing CSS selector $cls in styles.css" }
     }
     if ($css -notmatch "@media\s+print") { throw "Missing @media print rules in styles.css" }
     Write-Host "PASS: HTML & CSS verified" -ForegroundColor Green

@@ -498,13 +498,31 @@ img, video {
   flex: 1;
 }
 
+.product-category-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
 .product-category {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--purple);
   font-weight: 700;
-  margin-bottom: 0.25rem;
+}
+
+.original-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #4ade80;
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.32);
+  padding: 0.12rem 0.5rem;
+  border-radius: 99px;
+  white-space: nowrap;
 }
 
 .product-title {
@@ -538,10 +556,22 @@ img, video {
 }
 
 .product-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem;
   font-size: 1.4rem;
   font-weight: 800;
   color: var(--cyan);
   line-height: 1.1;
+}
+
+.price-shipping,
+.price-shipping-inline {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .qty-pill {
@@ -789,6 +819,18 @@ img, video {
   color: var(--cyan);
 }
 
+.cart-total-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.cart-restrictions-note {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: -0.35rem;
+}
+
 .btn.is-disabled {
   opacity: 0.55;
 }
@@ -852,6 +894,15 @@ img, video {
   justify-content: space-between;
   align-items: center;
   gap: 1.5rem;
+}
+
+.restrictions-note {
+  width: 100%;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1rem;
+  margin-top: 0.25rem;
 }
 
 /* ===== RESPONSIVE ===== */
@@ -974,7 +1025,14 @@ img, video {
     break-inside: avoid;
   }
   .product-desc,
-  .hero-lead {
+  .hero-lead,
+  .price-shipping,
+  .restrictions-note {
     color: #334155 !important;
+  }
+  .original-tag {
+    color: #15803d !important;
+    background: #dcfce7 !important;
+    border-color: #86efac !important;
   }
 }
