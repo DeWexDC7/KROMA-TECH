@@ -1,4 +1,4 @@
-param([string]$Section = "Data")
+﻿param([string]$Section = "Data")
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 
@@ -6,7 +6,10 @@ if ($Section -eq "Data" -or $Section -eq "All") {
     $dataFile = Join-Path $root "data\products.js"
     if (-not (Test-Path $dataFile)) { throw "Missing data/products.js" }
     $content = Get-Content $dataFile -Raw -Encoding UTF8
-    if ($content -notmatch "593963689114") { throw "Missing WhatsApp number 593963689114" }
+    if ($content -notmatch "593991893166") { throw "Missing new WhatsApp number 593991893166" }
+    if ($content -match "593963689114|96 368 9114") { throw "Old WhatsApp number still present in data/products.js" }
+    $origMatches = ([regex]::Matches($content, "100%\s+original", [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)).Count
+    if ($origMatches -lt 6) { throw "Expected at least 6 '100% original' mentions in data/products.js, found $origMatches" }
 
     $expected = @(
         @{ id="apple-earpods-lightning"; price="49.99"; cents=4999 },
@@ -53,6 +56,11 @@ if ($Section -eq "Logic" -or $Section -eq "All") {
     if ($js -notmatch "try\s*\{[\s\S]*?localStorage") { throw "localStorage access must be wrapped in try/catch for file:// safety" }
     if ($js -notmatch "encodeURIComponent") { throw "WhatsApp text must use encodeURIComponent" }
     if ($js -notmatch "priceCents") { throw "Cart total must compute using integer priceCents" }
+    if ($js -notmatch "593991893166") { throw "Missing fallback WhatsApp number 593991893166 in js/app.js" }
+    if ($js -match "593963689114") { throw "Old WhatsApp number still present in js/app.js" }
+    if ($js -notmatch "100% Original") { throw "Missing '100% Original' badge in renderCatalog()" }
+    if ($js -notmatch "\+\s*envío") { throw "Missing '+ envío' label in js/app.js" }
+    if ($js -notmatch "original-tag" -or $js -notmatch "price-shipping") { throw "Missing .original-tag or .price-shipping markup in js/app.js" }
     Write-Host "PASS: Order builder & catalog logic verified" -ForegroundColor Green
 }
 

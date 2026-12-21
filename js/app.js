@@ -160,9 +160,9 @@
    * Construye URL de WhatsApp para pedir un único producto directamente
    */
   function buildSingleProductWhatsAppUrl(product, config) {
-    var phone = (config && config.whatsappNumber) || '593963689114';
+    var phone = (config && config.whatsappNumber) || '593991893166';
     var msg = 'Hola Kroma Tech 👋, me interesa comprar el producto:\n' +
-      '• ' + product.name + ' (' + product.priceFormatted + ')\n\n' +
+      '• ' + product.name + ' (' + product.priceFormatted + ' + envío)\n\n' +
       '¿Me confirman disponibilidad y forma de entrega?';
     return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
   }
@@ -171,7 +171,7 @@
    * Construye URL de WhatsApp para enviar el pedido completo del carrito
    */
   function buildCartWhatsAppUrl(summary, config) {
-    var phone = (config && config.whatsappNumber) || '593963689114';
+    var phone = (config && config.whatsappNumber) || '593991893166';
     if (!summary || !Array.isArray(summary.items) || summary.items.length === 0) {
       var defaultMsg = 'Hola Kroma Tech 👋, vengo desde su página web y quisiera información sobre su catálogo de productos.';
       return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(defaultMsg);
@@ -183,7 +183,7 @@
       lines.push('• ' + item.quantity + 'x ' + item.name + ' — ' + item.lineFormatted + ' (' + item.unitPriceFormatted + ' c/u)');
     }
     lines.push('');
-    lines.push('*Total estimado: ' + summary.totalFormatted + '*');
+    lines.push('*Total estimado: ' + summary.totalFormatted + ' + envío*');
     lines.push('¿Me ayudan confirmando disponibilidad y datos para el envío?');
 
     return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(lines.join('\n'));
@@ -205,7 +205,7 @@
   // Inicialización del DOM cuando el documento está listo
   function initDom() {
     var products = window.KROMA_PRODUCTS || [];
-    var config = window.KROMA_CONFIG || { whatsappNumber: '593963689114' };
+    var config = window.KROMA_CONFIG || { whatsappNumber: '593991893166' };
 
     var gridEl = document.getElementById('product-grid');
     var searchInput = document.getElementById('catalog-search');
@@ -283,13 +283,16 @@
               '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy">' +
             '</div>' +
             '<div class="product-body">' +
-              '<div class="product-category">' + p.category + '</div>' +
+              '<div class="product-category-row">' +
+                '<span class="product-category">' + p.category + '</span>' +
+                '<span class="original-tag">✓ 100% Original</span>' +
+              '</div>' +
               '<h3 class="product-title">' + p.name + '</h3>' +
               '<p class="product-desc">' + p.description + '</p>' +
               '<div class="product-price-row">' +
                 '<div>' +
                   '<span class="price-label">Precio PVP</span>' +
-                  '<div class="product-price">' + p.priceFormatted + '</div>' +
+                  '<div class="product-price">' + p.priceFormatted + ' <span class="price-shipping">+ envío</span></div>' +
                 '</div>' +
                 (inCartQty > 0
                   ? '<div class="qty-pill" aria-label="Cantidad en tu pedido">' +

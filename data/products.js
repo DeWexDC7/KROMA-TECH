@@ -4,8 +4,8 @@
 window.KROMA_CONFIG = {
   brandName: 'KROMA TECH',
   tagline: 'Audio Original, Carga Rápida Apple y Audífonos TWS Versión Global',
-  whatsappNumber: '593963689114',
-  whatsappDisplay: '+593 96 368 9114',
+  whatsappNumber: '593991893166',
+  whatsappDisplay: '+593 99 189 3166',
   logoPath: 'af3bdc1c-c3e8-469c-b8ae-d3e10cf5b790.jpg',
   heroVideoPath: 'WhatsApp%20Video%202026-11-08%20at%2012.16.11%20PM.mp4',
   brandVideoPath: 'WhatsApp%20Video%202026-11-08%20at%2012.16.11%20PM%20(1).mp4',
@@ -23,7 +23,7 @@ window.KROMA_PRODUCTS = [
     priceCents: 4999,
     priceFormatted: '$49.99',
     badge: 'Conector Lightning',
-    description: 'Diseño acústico ergonómico con conector Lightning, graves definidos, micrófono integrado y control remoto en el cable para llamadas y música.',
+    description: 'Producto 100% original Apple. Diseño acústico ergonómico con conector Lightning, graves definidos, micrófono integrado y control remoto en el cable para llamadas y música.',
     image: 'assets/catalogo-disponible/apple-earpods-lightning.jpg'
   },
   {
@@ -35,7 +35,7 @@ window.KROMA_PRODUCTS = [
     priceCents: 4999,
     priceFormatted: '$49.99',
     badge: 'Conector Tipo-C',
-    description: 'Auriculares con conector USB-C para iPhone 15/16, iPad y Mac. Audio nítido sin latencia, micrófono integrado y control de volumen y llamadas.',
+    description: 'Producto 100% original Apple. Auriculares con conector USB-C para iPhone 15/16, iPad y Mac con audio nítido sin latencia, micrófono integrado y control de volumen y llamadas.',
     image: 'assets/catalogo-disponible/apple-earpods-usbc.jpg'
   },
   {
@@ -47,7 +47,7 @@ window.KROMA_PRODUCTS = [
     priceCents: 6500,
     priceFormatted: '$65.00',
     badge: '40W · Dinámico 60W Máx.',
-    description: 'Adaptador de corriente USB-C de 40W con carga dinámica hasta 60W máximos. Diseñado para iPhone 16 Pro en adelante con máxima eficiencia.',
+    description: 'Producto 100% original Apple. Adaptador de corriente USB-C de 40W con carga dinámica hasta 60W máximos, diseñado para iPhone 16 Pro en adelante con máxima eficiencia.',
     image: 'assets/catalogo-disponible/apple-cargador-40w-60w.jpg'
   },
   {
@@ -59,7 +59,7 @@ window.KROMA_PRODUCTS = [
     priceCents: 3600,
     priceFormatted: '$36.00',
     badge: '60W · 1 Metro · Trenzado',
-    description: 'Cable trenzado de alta durabilidad de 1 metro con conectores USB-C en ambos extremos. Soporta carga rápida de hasta 60W y transferencia de datos.',
+    description: 'Producto 100% original Apple. Cable trenzado de alta durabilidad de 1 metro con conectores USB-C en ambos extremos; soporta carga rápida de hasta 60W y transferencia de datos.',
     image: 'assets/catalogo-disponible/apple-cable-60w-1m.jpg'
   },
 
@@ -73,7 +73,7 @@ window.KROMA_PRODUCTS = [
     priceCents: 9500,
     priceFormatted: '$95.00',
     badge: 'Versión Global · Blancos',
-    description: 'Versión Global en color blanco. Sonido JBL Pure Bass, cancelación activa de ruido con Smart Ambient, resistencia al agua y polvo y gran autonomía.',
+    description: 'Producto 100% original JBL (Versión Global en color blanco). Sonido JBL Pure Bass, cancelación activa de ruido con Smart Ambient, resistencia al agua y polvo y gran autonomía.',
     image: 'assets/catalogo-disponible/jbl-wave-beam-2-white.jpg'
   },
 
@@ -87,7 +87,7 @@ window.KROMA_PRODUCTS = [
     priceCents: 4800,
     priceFormatted: '$48.00',
     badge: 'Versión Global',
-    description: 'Versión Global. Auriculares Bluetooth ligeros y cómodos con sonido balanceado, conectividad estable y estuche de carga compacto para todo el día.',
+    description: 'Producto 100% original Xiaomi (Versión Global). Auriculares Bluetooth ligeros y cómodos con sonido balanceado, conectividad estable y estuche de carga compacto para todo el día.',
     image: 'assets/catalogo-disponible/redmi-buds-8-lite.jpg'
   }
 ];
