@@ -90,9 +90,16 @@ if ($Section -eq "Markup" -or $Section -eq "All") {
     if ($html -notmatch "\+\s*envío") { throw "Missing '+ envío' text in index.html" }
     $ldOrig = ([regex]::Matches($html, '"description"\s*:\s*"[^"]*100%\s+original[^"]*"', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)).Count
     if ($ldOrig -lt 6) { throw "Expected all 6 JSON-LD Product descriptions to mention '100% original', found $ldOrig" }
-    foreach ($asset in @("styles\.css\?v=3", "data/products\.js\?v=3", "js/app\.js\?v=3")) {
-        if ($html -notmatch $asset) { throw "Missing cache-busted ?v=3 reference for $asset" }
+    foreach ($asset in @("styles\.css\?v=4", "data/products\.js\?v=4", "js/app\.js\?v=4")) {
+        if ($html -notmatch $asset) { throw "Missing cache-busted ?v=4 reference for $asset" }
     }
+    $pdfLinkCount = ([regex]::Matches($html, 'href="Catalogo-KromaTech\.pdf"')).Count
+    if ($pdfLinkCount -ne 2) { throw "Expected exactly 2 PDF catalog links (header + hero), found $pdfLinkCount" }
+    $wppLinkCount = ([regex]::Matches($html, 'href="https://wa\.me/593991893166')).Count
+    if ($wppLinkCount -ne 2) { throw "Expected exactly 2 WhatsApp links in index.html (floating + cart submit), found $wppLinkCount" }
+    if ($html -notmatch 'id="cart-send-whatsapp"' -or $html -notmatch 'class="floating-wpp-btn"') { throw "Missing required WhatsApp controls (#cart-send-whatsapp or .floating-wpp-btn)" }
+    if ($html -match 'js-print-catalog') { throw "Redundant print button (.js-print-catalog) must be removed from index.html" }
+    if ($html -match 'href="#contacto"') { throw "Nav link #contacto must be removed now that footer has no contact buttons" }
 
     foreach ($forbidden in @("143430cf-8b57","434e9fe4-3206","55b87324-0f7e","9dd2e760-bed2")) {
         if ($html -match $forbidden) { throw "Forbidden reference screenshot $forbidden found in index.html" }

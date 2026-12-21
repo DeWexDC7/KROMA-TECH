@@ -666,6 +666,10 @@ img, video {
   gap: 0.75rem;
 }
 
+.feature-list:last-child {
+  margin-bottom: 0;
+}
+
 .feature-list li {
   display: flex;
   align-items: flex-start;
