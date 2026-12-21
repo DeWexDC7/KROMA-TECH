@@ -1,5 +1,6 @@
 # Herramientas internas / borradores
 .superpowers/
+.worktrees/
 docs/superpowers/
 
 # Imágenes de referencia y catálogo antiguo sin uso en la web
