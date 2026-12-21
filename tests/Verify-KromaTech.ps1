@@ -61,6 +61,7 @@ if ($Section -eq "Logic" -or $Section -eq "All") {
     if ($js -notmatch "100% Original") { throw "Missing '100% Original' badge in renderCatalog()" }
     if ($js -notmatch "\+\s*envío") { throw "Missing '+ envío' label in js/app.js" }
     if ($js -notmatch "original-tag" -or $js -notmatch "price-shipping") { throw "Missing .original-tag or .price-shipping markup in js/app.js" }
+    if ($js -match "js-print-catalog") { throw "Unused .js-print-catalog listener must be removed from js/app.js" }
     Write-Host "PASS: Order builder & catalog logic verified" -ForegroundColor Green
 }
 

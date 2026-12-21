@@ -478,14 +478,6 @@
       });
     }
 
-    // Botón para imprimir / guardar vista en PDF
-    var printButtons = document.querySelectorAll('.js-print-catalog');
-    for (var pIdx = 0; pIdx < printButtons.length; pIdx++) {
-      printButtons[pIdx].addEventListener('click', function () {
-        window.print();
-      });
-    }
-
     renderCatalog();
     renderCartUI();
   }
