@@ -427,8 +427,10 @@ img, video {
 
 .catalog-meta-bar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 0.35rem 1rem;
   font-size: 0.84rem;
   color: var(--text-muted);
   margin-bottom: 1.25rem;
@@ -540,6 +542,7 @@ img, video {
 
 .product-price-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.5rem;
@@ -578,6 +581,8 @@ img, video {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  flex-shrink: 0;
+  white-space: nowrap;
   background: rgba(0, 229, 255, 0.12);
   border: 1px solid rgba(0, 229, 255, 0.35);
   border-radius: 99px;
@@ -980,6 +985,8 @@ img, video {
     left: 16px;
     right: 16px;
     bottom: 78px;
+    border-radius: 18px;
+    gap: 0.75rem;
     transform: translate(0, 200%);
     justify-content: space-between;
   }

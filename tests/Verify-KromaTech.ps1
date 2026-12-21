@@ -100,6 +100,8 @@ if ($Section -eq "Markup" -or $Section -eq "All") {
     foreach ($cls in @("\.product-category-row", "\.original-tag", "\.price-shipping", "\.restrictions-note")) {
         if ($css -notmatch $cls) { throw "Missing CSS selector $cls in styles.css" }
     }
+    if ($css -notmatch "\.catalog-meta-bar\s*\{[^}]*flex-wrap:\s*wrap") { throw ".catalog-meta-bar must allow flex-wrap on narrow mobile screens" }
+    if ($css -notmatch "\.qty-pill\s*\{[^}]*white-space:\s*nowrap") { throw ".qty-pill must prevent wrapping with white-space: nowrap" }
     if ($css -notmatch "@media\s+print") { throw "Missing @media print rules in styles.css" }
     Write-Host "PASS: HTML & CSS verified" -ForegroundColor Green
 }
